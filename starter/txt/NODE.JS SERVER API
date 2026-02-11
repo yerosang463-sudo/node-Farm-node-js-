@@ -1,0 +1,119 @@
+🌟🌟🌟 NODE.JS SERVER FULL CONCEPT (BIG SUMMARY) 🌟🌟🌟
+🖥️ 1. WHAT IS A SERVER?
+A server is a program that:
+
+✅ waits for requests from the browser
+✅ sends responses back to the browser
+
+👉 Browser = Client
+👉 Node.js Program = Server
+
+🏠 2. WHAT IS 127.0.0.1 (LOCALHOST)?
+127.0.0.1 means:
+
+Your own computer
+
+So you are running the server locally (not online).
+
+🚪 3. WHAT IS A PORT (8000)?
+A port is like a door number for the server.
+server.listen(8000)
+
+
+So the server is available at:
+
+localhost:8000
+
+📩 4. REQUEST AND RESPONSE SYSTEM
+When you open:
+127.0.0.1:8000/api
+
+
+The browser sends an HTTP request:
+
+“Server, give me the /api route”
+
+Node.js sends back a response.
+
+🛣️ 5. ROUTING (URL PATH SYSTEM)
+Node checks the requested route using:
+const pathName = req.url;
+
+
+Then it decides:
+
+/overview → Overview Page
+
+/product → Product Page
+
+/api → API Data
+
+others → Error Page
+
+📌 6. WHY DOES THE BROWSER SHOW ONLY “API”?
+
+Because your code says:
+
+res.end("API");
+
+
+So the browser prints exactly:
+
+API
+
+
+That is what your screenshot shows.
+
+📂 7. READING DATA USING fs
+In the /api route you wrote:
+fs.readFile("data.json")
+
+
+Meaning:
+
+The server loads product information from a JSON file.
+
+🧾 8. JSON PARSING CONCEPT
+JSON file is plain text.
+
+Node converts it into JavaScript object:
+
+JSON.parse(data);
+
+
+Now Node can access values like:
+
+productData[0]
+
+❗ 9. WHY JSON IS NOT DISPLAYED IN BROWSER?
+
+Because you only logged it:
+
+console.log(productData);
+
+
+So it appears in the terminal, not in the browser.
+
+To show JSON in browser you must send it:
+res.end(data);
+
+🚫 10. 404 PAGE NOT FOUND CONCEPT
+
+If user types unknown route:
+
+res.writeHead(404)
+res.end("Page not found")
+
+
+Meaning:
+
+Server cannot find that page.
+
+✅🌟 FINAL MAIN BACKEND IDEA 🌟✅
+Node.js Server Flow:
+1️⃣ Start the server
+2️⃣ Browser sends request
+3️⃣ Server checks the URL path
+4️⃣ Server routes to correct page
+5️⃣ Server sends response (text / HTML / JSON)
+6️⃣ Wrong route → 404 error
