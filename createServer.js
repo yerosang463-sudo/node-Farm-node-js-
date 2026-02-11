@@ -3,6 +3,7 @@
 
 const fs=require('fs');
 const http=require('http');
+const url=require('url');
 
 
 
@@ -10,6 +11,7 @@ const http=require('http');
 ///SERVER
 
 const server=http.createServer((req,res)=>{
+    console.log(req.url);
     console.log('Hello from server');
 });
 
