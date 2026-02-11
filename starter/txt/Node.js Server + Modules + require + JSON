@@ -1,0 +1,144 @@
+✅ Overall Concept (Node.js Server + Modules + require + JSON + Port + Localhost)
+
+This code demonstrates the basic idea of backend development using Node.js, where Node can create a web server that communicates with a browser through the request–response model.
+
+✅ Modules and require()
+
+Node.js provides built-in features called modules.
+A module is simply a reusable piece of functionality, such as:
+
+http → for creating servers
+
+fs → for working with files
+
+url → for handling URLs
+
+To use any module, Node uses the function:
+
+require()
+✅ 2. What is require() Function?
+require() is used to import modules into your file
+
+Node.js uses require() to load code from:
+
+built-in modules
+
+installed packages
+
+your own files
+
+Example:
+
+const fs = require("fs");
+
+
+Meaning:
+
+👉 "Bring the file system module so I can use it."
+
+Types of require:
+Built-in module:
+require("http");
+
+External package:
+require("express");
+
+Your own file:
+require("./myFile.js");
+
+
+So:
+
+const http = require("http");
+
+
+means:
+
+👉 “Import the HTTP module so I can create a server.”
+
+✅ Server and Request–Response Cycle
+
+A server is a program that stays running and waits for client requests.
+
+The web works like this:
+
+Browser (Client) → Request → Server → Response → Browser
+
+
+When someone visits your server, Node receives a request (req) and sends back a response (res).
+
+Example:
+
+res.end("Hello from Server");
+
+
+This sends a message back to the browser.
+
+✅ Port
+
+A port is like a door number that allows your computer to run different services.
+
+In this line:
+
+server.listen(8000);
+
+
+Port 8000 is where your server is running.
+
+So the browser connects through:
+
+localhost:8000
+
+✅ Localhost
+
+Localhost refers to your own computer.
+
+It is used for testing servers locally.
+
+localhost = 127.0.0.1
+
+
+So:
+
+http://localhost:8000
+
+
+means:
+
+👉 “Open the server running on my own machine.”
+
+✅ JSON
+
+When building real backend applications, servers usually send data in JSON format.
+
+JSON stands for:
+
+JavaScript Object Notation
+
+Example:
+
+{
+  "name": "Yero",
+  "age": 22
+}
+
+
+It is the standard way servers communicate data with frontend apps and APIs
+
+Node.js can create a web server using the built-in http module.
+
+A server is a program that runs continuously and waits for client requests.
+
+Web communication follows the Request–Response Cycle:
+
+Browser (Client) → Request → Server → Response → Browser
+
+req (request) contains information about what the user wants (URL, method, etc.).
+
+res (response) is used to send data back to the client.
+
+req.url helps identify which route/page is being requested.
+
+res.end() finishes the response and sends output to the browser.
+
+server.listen() starts the server on a specific port, making it accessible through localhost.
