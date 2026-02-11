@@ -1,5 +1,9 @@
 ✅ Overall Concept (Node.js Server + Modules + require + JSON + Port + Localhost)
+/ → home
 
+/about → about page
+
+/api/users → data endpoint
 This code demonstrates the basic idea of backend development using Node.js, where Node can create a web server that communicates with a browser through the request–response model.
 
 ✅ Modules and require()
