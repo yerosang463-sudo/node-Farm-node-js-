@@ -11,11 +11,25 @@ const url=require('url');
 ///SERVER
 
 const server=http.createServer((req,res)=>{
-    console.log(req.url);
-    console.log('Hello from server');
+    const pathName=req.url;
+
+    if (pathName==='/'||pathName==='/overview') {
+        res.end('This the OVERVIEW');
+    }
+    else if (pathName==='/product') {
+        res.end('This is the PRODUCT');
+    }
+    else{
+        res.writeHead(404,{
+            'content-type' :'text/html',
+            'my-header':'server to client connection '
+        });
+         
+        res.end('<h1>Page not found</h1>');
+    }
 });
 
-server.listen(80000,'127.0.0.1',()=>{
+server.listen(8000,'127.0.0.1',()=>{
     console.log('Listening to request on port 8000');
 });
     
